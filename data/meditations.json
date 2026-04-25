@@ -1,0 +1,79 @@
+{
+  "description": "기분 레벨과 감정 톤에 맞춰 추천되는 짧은 명상. 각 3-5분 내외로 앱 안에서 바로 할 수 있음. youtube_query는 유튜브 검색어, youtube_channels는 참고할 만한 한국 명상 채널.",
+  "recommended_channels": [
+    { "name": "마보 (Mabo)", "note": "명상 앱 마보의 공식 채널 — 입문자 친화적" },
+    { "name": "명상놀이터", "note": "일상 마음챙김 가이드 명상 다수" },
+    { "name": "헬로우트리 (hello tree)", "note": "수면·호흡·이완 영상" },
+    { "name": "허대리TV", "note": "한국 명상 가이드" },
+    { "name": "The Honest Guys", "note": "영어, 자연 배경 고품질 명상" }
+  ],
+  "low": [
+    {
+      "title": "호흡 세기 명상",
+      "duration": "3분",
+      "guide": "편한 자세로 앉으세요. 숨을 들이쉴 때 '하나', 내쉴 때 '둘'. 열까지 세고 다시 하나부터. 생각이 끼어들면 알아채고 다시 '하나'로 돌아옵니다. 호흡을 바꾸려 하지 말고 있는 그대로 따라가세요.",
+      "youtube_query": "호흡 명상 3분 가이드",
+      "youtube_direct": "https://www.youtube.com/results?search_query=%ED%98%B8%ED%9D%A1+%EB%AA%85%EC%83%81+3%EB%B6%84+%EA%B0%80%EC%9D%B4%EB%93%9C"
+    },
+    {
+      "title": "몸 스캔 — 발끝부터 머리까지",
+      "duration": "5분",
+      "guide": "눕거나 편히 앉아 발끝부터 시작합니다. 발가락, 발바닥, 발목, 종아리, 무릎, 허벅지… 천천히 위로 올라가며 각 부위에 잠시 머무릅니다. 긴장·불편함이 있으면 판단 없이 인사만 하고 다음 부위로 넘어갑니다.",
+      "youtube_query": "바디스캔 명상 5분 한국어",
+      "youtube_direct": "https://www.youtube.com/results?search_query=%EB%B0%94%EB%94%94%EC%8A%A4%EC%BA%94+%EB%AA%85%EC%83%81+%ED%95%9C%EA%B5%AD%EC%96%B4"
+    },
+    {
+      "title": "자기 자비 호흡",
+      "duration": "3분",
+      "guide": "가슴에 손을 얹고 숨을 쉬세요. 숨을 들이쉴 때 '괜찮아', 내쉴 때 '수고했어'. 오늘 하루 자신이 견딘 것들을 떠올리며 부드럽게 반복합니다.",
+      "youtube_query": "자기자비 명상 한국어",
+      "youtube_direct": "https://www.youtube.com/results?search_query=%EC%9E%90%EA%B8%B0%EC%9E%90%EB%B9%84+%EB%AA%85%EC%83%81+%ED%95%9C%EA%B5%AD%EC%96%B4"
+    }
+  ],
+  "mid": [
+    {
+      "title": "감사 세 가지",
+      "duration": "3분",
+      "guide": "눈을 감고 오늘 감사할 수 있는 세 가지를 천천히 떠올리세요. 거창하지 않아도 됩니다. 방금 마신 따뜻한 물, 누군가의 짧은 미소, 오늘 숨 쉰 것. 각각을 떠올린 뒤 마음속으로 '고마워'라고 속삭입니다.",
+      "youtube_query": "감사 명상 한국어 짧은",
+      "youtube_direct": "https://www.youtube.com/results?search_query=%EA%B0%90%EC%82%AC+%EB%AA%85%EC%83%81+%ED%95%9C%EA%B5%AD%EC%96%B4"
+    },
+    {
+      "title": "지금 여기 — 5-4-3-2-1",
+      "duration": "3분",
+      "guide": "주변에서 다섯 가지 보이는 것, 네 가지 만질 수 있는 것, 세 가지 들리는 것, 두 가지 냄새, 한 가지 맛을 천천히 찾아봅니다. 판단 없이 현재에 머무릅니다.",
+      "youtube_query": "그라운딩 명상 5-4-3-2-1",
+      "youtube_direct": "https://www.youtube.com/results?search_query=%EA%B7%B8%EB%9D%BC%EC%9A%B4%EB%94%A9+%EB%AA%85%EC%83%81+5-4-3-2-1"
+    },
+    {
+      "title": "감정에 이름 붙이기",
+      "duration": "4분",
+      "guide": "지금 느껴지는 감정을 말로 천천히 이름 붙여봅니다. '걱정', '피로', '안도', '기대'… 이름을 붙이면서 그 감정을 밀어내지 말고, 손님처럼 맞이합니다. '왔구나, 너'라고 조용히 말해보세요.",
+      "youtube_query": "감정 라벨링 명상 마음챙김",
+      "youtube_direct": "https://www.youtube.com/results?search_query=%EA%B0%90%EC%A0%95+%EB%9D%BC%EB%B2%A8%EB%A7%81+%EB%AA%85%EC%83%81"
+    }
+  ],
+  "high": [
+    {
+      "title": "기쁨 음미하기",
+      "duration": "3분",
+      "guide": "오늘의 밝은 순간 하나를 다시 천천히 떠올려봅니다. 그 순간의 빛, 소리, 향을 되살려보세요. 감정을 붙잡으려 하지 말고 그저 음미하세요. 지나간 기쁨도 지금 여기서 다시 빛날 수 있습니다.",
+      "youtube_query": "긍정 감사 음미 명상",
+      "youtube_direct": "https://www.youtube.com/results?search_query=%EA%B8%8D%EC%A0%95+%EB%AA%85%EC%83%81+%EA%B8%B0%EC%81%A8"
+    },
+    {
+      "title": "마음 나누기 명상",
+      "duration": "3분",
+      "guide": "지금 이 좋은 감정을 누군가에게 보내는 상상을 합니다. 가족, 친구, 오늘 만난 누군가. 마음속으로 '이 평안이 당신에게도 있기를'이라고 조용히 보냅니다. 가까운 사람부터 시작해서 점점 멀리.",
+      "youtube_query": "자애 명상 loving kindness 한국어",
+      "youtube_direct": "https://www.youtube.com/results?search_query=%EC%9E%90%EC%95%A0+%EB%AA%85%EC%83%81+%ED%95%9C%EA%B5%AD%EC%96%B4"
+    },
+    {
+      "title": "충만함에 머물기",
+      "duration": "4분",
+      "guide": "호흡과 함께 지금의 충만한 감각에 머물러봅니다. 몸 어디가 따뜻한지, 어떻게 이완되었는지 관찰합니다. 이 상태를 기억에 새겨 두세요. 어두운 날에 꺼내 볼 수 있도록.",
+      "youtube_query": "이완 명상 평안 한국어",
+      "youtube_direct": "https://www.youtube.com/results?search_query=%EC%9D%B4%EC%99%84+%EB%AA%85%EC%83%81+%ED%95%9C%EA%B5%AD%EC%96%B4"
+    }
+  ]
+}

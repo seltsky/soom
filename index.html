@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f1ea">
+<title>숨 — 오늘의 감정</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="title-row">
+      <h1>숨</h1>
+      <nav>
+        <button class="nav-btn active" data-tab="today">오늘</button>
+        <button class="nav-btn" data-tab="archive">아카이브</button>
+        <button class="nav-btn" data-tab="trend">추이</button>
+        <button class="nav-btn" data-tab="recall">회상</button>
+        <button class="nav-btn" data-tab="settings">⚙︎</button>
+      </nav>
+    </div>
+    <div class="date-row" id="todayDate"></div>
+  </header>
+
+  <main>
+    <!-- 오늘 -->
+    <section id="tab-today" class="tab active">
+      <div id="todayCard" class="card">
+        <div class="prompt-block">
+          <div class="prompt-label">오늘의 질문</div>
+          <div id="todayPrompt" class="prompt-main"></div>
+          <div id="todayPromptTrail" class="prompt-trail"></div>
+        </div>
+
+        <div class="mood-block">
+          <label for="moodSlider">기분 레벨 <span id="moodValue">5</span>/10</label>
+          <input type="range" id="moodSlider" min="1" max="10" value="5">
+          <div class="mood-labels">
+            <span>무거움</span>
+            <span>평온</span>
+            <span>청명</span>
+          </div>
+        </div>
+
+        <div class="write-block">
+          <textarea id="writeArea" placeholder="여기에 자유롭게 적어보세요. 맞춤법·완성도 신경쓰지 않아도 됩니다." rows="8"></textarea>
+        </div>
+
+        <div class="actions">
+          <button id="saveBtn" class="btn-primary">저장하고 잠그기</button>
+          <button id="meditationBtn" class="btn-secondary">오늘의 명상</button>
+        </div>
+
+        <div id="savedState" class="saved-state hidden">
+          <div class="saved-icon">✓</div>
+          <div>오늘의 기록이 저장되었습니다</div>
+          <div class="saved-sub">이 기록은 더 이상 수정되지 않습니다</div>
+          <div class="saved-actions">
+            <button id="sendObsidianBtn" class="btn-secondary">옵시디언으로 보내기</button>
+            <button id="downloadMdBtn" class="btn-secondary">.md 다운로드</button>
+            <button id="copyMdBtn" class="btn-secondary">복사</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="meditationPanel" class="card meditation-panel hidden">
+        <div class="med-title" id="medTitle"></div>
+        <div class="med-duration" id="medDuration"></div>
+        <div class="med-guide" id="medGuide"></div>
+        <div class="med-youtube">
+          <div class="med-youtube-label">추천 유튜브 영상</div>
+          <a id="medYoutubeLink" class="med-youtube-btn" target="_blank" rel="noopener">🎥 <span id="medYoutubeQuery"></span> 검색</a>
+          <div class="med-channels" id="medChannels"></div>
+        </div>
+        <button id="closeMedBtn" class="btn-secondary">닫기</button>
+      </div>
+    </section>
+
+    <!-- 아카이브 -->
+    <section id="tab-archive" class="tab">
+      <div class="search-row">
+        <input type="text" id="searchInput" placeholder="검색 (단어·감정·날짜)">
+      </div>
+      <div id="archiveList" class="archive-list"></div>
+    </section>
+
+    <!-- 추이 -->
+    <section id="tab-trend" class="tab">
+      <div class="card">
+        <h3>최근 30일 기분 레벨</h3>
+        <svg id="trendChart" viewBox="0 0 600 220" preserveAspectRatio="none"></svg>
+        <div class="trend-stats" id="trendStats"></div>
+      </div>
+      <div class="card">
+        <h3>감정 단어 빈도</h3>
+        <div id="wordCloud" class="word-cloud"></div>
+      </div>
+    </section>
+
+    <!-- 회상 -->
+    <section id="tab-recall" class="tab">
+      <div id="recallContent"></div>
+    </section>
+
+    <!-- 설정 -->
+    <section id="tab-settings" class="tab">
+      <div class="card">
+        <h3>옵시디언 볼트 이름</h3>
+        <p class="note">폰에서 "옵시디언으로 보내기" 시 사용됩니다. 모바일 옵시디언에 볼트가 열려 있어야 합니다.</p>
+        <input type="text" id="vaultName" placeholder="예: remotely-save">
+        <h3>옵시디언 저장 경로</h3>
+        <p class="note">볼트 내부 저장 위치입니다. 기본값 권장.</p>
+        <input type="text" id="vaultPath" placeholder="일지/감정">
+        <button id="saveSettingsBtn" class="btn-primary">설정 저장</button>
+      </div>
+      <div class="card">
+        <h3>데이터</h3>
+        <button id="exportAllBtn" class="btn-secondary">전체 JSON 내보내기 (백업)</button>
+        <button id="exportAllMdBtn" class="btn-secondary">전체 .md로 내보내기</button>
+        <button id="clearAllBtn" class="btn-danger">전체 삭제</button>
+      </div>
+      <div class="card about">
+        <h3>숨에 대하여</h3>
+        <p>이곳은 당신만을 위한 조용한 공간입니다. 데이터는 이 기기 안에만 머무릅니다. 클라우드로 올라가지 않습니다.</p>
+        <p class="note">감정을 평가하지 말고, 다만 관찰하세요. 완벽하게 쓰지 않아도 됩니다.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
